@@ -1,0 +1,12 @@
+# Секреты и локальные вещи не должны попадать в образ
+.env
+.venv/
+models/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.idea/
+.vscode/
+README.md
+test_recognition.py

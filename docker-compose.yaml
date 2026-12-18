@@ -1,0 +1,9 @@
+services:
+  bot:
+    build: .
+    container_name: lichess_analysis_bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      # кэш модели распознавания: качается один раз, переживает пересборки
+      - ./models:/app/models
