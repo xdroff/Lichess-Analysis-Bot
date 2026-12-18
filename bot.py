@@ -1,8 +1,8 @@
-"""Telegram-бот: фото шахматной позиции → ссылка на её анализ на lichess.org.
+"""Telegram-бот: фото шахматной позиции → ссылка на редактор доски lichess.org.
 
 Пользователь присылает изображение (фото, файл-картинку или альбом) —
 бот локально распознаёт позицию моделью ChessQ и отвечает ссылкой вида
-https://lichess.org/analysis/<FEN>?color=<white|black>
+https://lichess.org/editor/<FEN>?color=<white|black>
 """
 
 import asyncio
@@ -18,7 +18,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
 import config
-from lichess import analysis_url
+from lichess import editor_url
 from recognition import Recognizer, RecognitionError, ensure_model
 
 logging.basicConfig(
@@ -34,9 +34,9 @@ recognizer: Recognizer
 
 TEXT_START = (
     "Привет! Пришли мне фото или скриншот шахматной позиции — я распознаю её "
-    "и пришлю ссылку на анализ позиции на lichess.org.\n\n"
+    "и пришлю ссылку на неё в редакторе доски lichess.org.\n\n"
     "Доска должна попадать в кадр целиком, лучше с видом сверху.\n"
-    "На чей ход модель не смотрит: ссылка откроется с ходом белых."
+    "На чей ход модель не смотрит: позиция откроется с ходом белых."
 )
 TEXT_NOT_AN_IMAGE = "Это не похоже на изображение. Пришлите фото или скриншот позиции."
 TEXT_FAILED = "Не удалось распознать позицию 🤔\n\n{reason}"
@@ -96,7 +96,7 @@ async def handle_image(message: Message, bot: Bot, file_id: str) -> None:
     logger.info(
         "chat_id=%s: распознано %s (orientation=%s)", message.chat.id, result.fen, result.orientation
     )
-    await message.answer(analysis_url(result.fen, result.orientation))
+    await message.answer(editor_url(result.fen, result.orientation))
 
 
 async def main() -> None:
